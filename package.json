@@ -1,0 +1,30 @@
+{
+  "name": "openai-voice-agent",
+  "version": "1.0.0",
+  "description": "Server-side realtime voice agent: browser <-> Fastify (WebSocket) <-> OpenAI Realtime API",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "tsx watch server/index.ts",
+    "dev:client": "vite",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fastify/websocket": "^11.2.0",
+    "@openai/agents": "^0.11.5",
+    "dotenv": "^17.4.2",
+    "fastify": "^5.8.5",
+    "wavtools": "^0.1.5",
+    "ws": "^8.21.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "@types/ws": "^8.18.1",
+    "concurrently": "^9.2.1",
+    "tsx": "^4.22.3",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.14"
+  }
+}

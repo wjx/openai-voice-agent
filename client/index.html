@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Server-side Voice Agent</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 760px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        line-height: 1.5;
+      }
+      h1 { font-size: 1.4rem; }
+      .controls { display: flex; gap: 0.5rem; align-items: center; margin: 1rem 0; }
+      button {
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+        border-radius: 8px;
+        border: 1px solid currentColor;
+        background: transparent;
+        cursor: pointer;
+      }
+      button:disabled { opacity: 0.4; cursor: not-allowed; }
+      #status { margin-left: auto; font-variant: small-caps; opacity: 0.8; }
+      #log {
+        background: rgba(127, 127, 127, 0.12);
+        padding: 0.75rem;
+        border-radius: 8px;
+        height: 340px;
+        overflow-y: auto;
+        white-space: pre-wrap;
+        font-size: 0.8rem;
+        margin: 0;
+      }
+      .hint { opacity: 0.7; font-size: 0.85rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Server-side Realtime Voice Agent</h1>
+    <p class="hint">
+      The agent runs on the Fastify server. Your browser only captures the mic
+      and plays audio back — it never sees the OpenAI API key. Click
+      <strong>Connect</strong>, allow the microphone, then talk. Ask
+      "what's the weather in Tokyo?" to trigger a handoff + tool call.
+    </p>
+
+    <div class="controls">
+      <button id="connect">Connect</button>
+      <button id="mute" disabled>Mute</button>
+      <button id="disconnect" disabled>Disconnect</button>
+      <span id="status">idle</span>
+    </div>
+
+    <pre id="log"></pre>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
