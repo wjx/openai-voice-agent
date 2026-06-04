@@ -25,7 +25,25 @@ fastify.get('/ws', { websocket: true }, (socket) => {
 
   const session = new RealtimeSession(createRootAgent(), {
     transport: 'websocket',
-    model: 'gpt-realtime',
+    model: 'gpt-realtime-2',
+    config: {
+      outputModalities: ['audio'],
+      reasoning: {
+        effort: 'low',
+      },
+      parallelToolCalls: true,
+      audio: {
+        input: {
+          format: 'pcm16',
+          transcription: {
+            model: 'gpt-4o-mini-transcribe',
+          },
+        },
+        output: {
+          format: 'pcm16',
+        },
+      },
+    },
   });
 
   const sendJSON = (payload: unknown) => {
