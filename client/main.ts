@@ -14,6 +14,11 @@ let recorder: WavRecorder | null = null;
 let player: WavStreamPlayer | null = null;
 let muted = false;
 let sentFrames = 0;
+// wavtools permanently latches an interrupted trackId, dropping every later
+// chunk for that id. We rotate the id each barge-in so the next agent turn
+// plays on a fresh, un-interrupted track.
+let agentTrack = 'agent-0';
+let agentTurn = 0;
 
 function log(line: string) {
   logEl.textContent += line + '\n';
@@ -60,7 +65,7 @@ async function connect() {
   ws.onmessage = (event) => {
     if (event.data instanceof ArrayBuffer) {
       // Agent audio -> speaker.
-      player?.add16BitPCM(event.data, 'agent');
+      player?.add16BitPCM(event.data, agentTrack);
       return;
     }
     const msg = JSON.parse(event.data as string);
@@ -69,8 +74,11 @@ async function connect() {
         log('✅ session connected to OpenAI');
         break;
       case 'audio_interrupted':
-        // User barged in: stop playing the now-stale agent audio.
+        // User barged in: stop playing the now-stale agent audio, then move to
+        // a fresh trackId so the next turn isn't blocked by the interrupt latch.
         player?.interrupt();
+        agentTrack = `agent-${++agentTurn}`;
+        log(`✋ interrupted (barge-in) → switching to track ${agentTrack}`);
         break;
       case 'transport_event':
         log(`▸ ${msg.event?.type ?? 'event'}`);
@@ -124,6 +132,8 @@ async function cleanup() {
   connectBtn.disabled = false;
   lastHistoryCount = 0;
   sentFrames = 0;
+  agentTrack = 'agent-0';
+  agentTurn = 0;
   try {
     if (recorder && recorder.getStatus() !== 'ended') await recorder.end();
   } catch {
