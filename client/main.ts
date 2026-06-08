@@ -102,6 +102,8 @@ async function connect() {
 // Render the latest user / assistant text turns from the session history.
 let lastHistoryCount = 0;
 function renderHistory(history: any[]) {
+  log(`📜 history event: ${Array.isArray(history) ? history.length : 'n/a'} items, lastHistoryCount=${lastHistoryCount}`);
+  log(`📜 history content: ${JSON.stringify(history, null, 2)}`);
   if (!Array.isArray(history)) return;
   for (const item of history.slice(lastHistoryCount)) {
     if (item?.type !== 'message') continue;
